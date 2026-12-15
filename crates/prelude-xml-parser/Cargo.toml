@@ -14,7 +14,7 @@ repository.workspace = true
 python = ["dep:pyo3"]
 
 [dependencies]
-chrono.workspace = true
+jiff.workspace = true
 pyo3 = { workspace = true, optional = true }
 quick-xml.workspace = true
 rayon = "1.12.0"

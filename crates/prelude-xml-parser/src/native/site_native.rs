@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 #[cfg(feature = "python")]
 use pyo3::{
@@ -44,7 +44,7 @@ pub struct Site {
     #[serde(rename = "whenCreated")]
     #[serde(alias = "@whenCreated")]
     #[serde(alias = "whenCreated")]
-    pub when_created: Option<DateTime<Utc>>,
+    pub when_created: Option<Timestamp>,
     #[serde(alias = "@creator")]
     #[serde(alias = "creator")]
     pub creator: String,

@@ -52,7 +52,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 /// # Example
 ///
 /// ```
-/// use chrono::{DateTime, Utc};
+/// use jiff::Timestamp;
 /// use prelude_xml_parser::parse_site_native_string;
 /// use prelude_xml_parser::native::site_native::*;
 ///
@@ -118,17 +118,13 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///             unique_id: "1681574834910".into(),
 ///             number_of_patients: 4,
 ///             count_of_randomized_patients: 0,
-///             when_created: Some(DateTime::parse_from_rfc3339("2023-04-15T16:08:19Z")
-///                 .unwrap()
-///                 .with_timezone(&Utc)),
+///             when_created: Some("2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap()),
 ///             creator: "Paul Sanders".into(),
 ///             number_of_forms: 1,
 ///             forms: Some(vec![Form {
 ///                 name: "demographic.form.name.site.demographics".into(),
 ///                 last_modified: Some(
-///                     DateTime::parse_from_rfc3339("2023-04-15T16:08:19Z")
-///                         .unwrap()
-///                         .with_timezone(&Utc),
+///                     "2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap(),
 ///                 ),
 ///                 who_last_modified_name: Some("Paul Sanders".into()),
 ///                 who_last_modified_role: Some("Project Manager".into()),
@@ -148,9 +144,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                     signer: "Paul Sanders - Project Manager".into(),
 ///                     signer_unique_id: "1681162687395".into(),
 ///                     date_signed: Some(
-///                         DateTime::parse_from_rfc3339("2023-04-15T16:08:19Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc),
+///                         "2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap(),
 ///                     ),
 ///                 }].into()),
 ///                 categories: Some(vec![
@@ -164,11 +158,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 field_type: "text".into(),
 ///                                 data_type: Some("string".into()),
 ///                                 error_code: "valid".into(),
-///                                 when_created: Some(DateTime::parse_from_rfc3339(
-///                                     "2023-04-15T16:07:14Z",
-///                                 )
-///                                 .unwrap()
-///                                 .with_timezone(&Utc)),
+///                                 when_created: Some("2023-04-15T16:07:14Z".parse::<Timestamp>().unwrap()),
 ///                                 keep_history: true,
 ///                                 entries: None,
 ///                                 comments: None,
@@ -179,11 +169,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 field_type: "text".into(),
 ///                                 data_type: Some("string".into()),
 ///                                 error_code: "valid".into(),
-///                                 when_created: Some(DateTime::parse_from_rfc3339(
-///                                     "2023-04-15T16:07:14Z",
-///                                 )
-///                                 .unwrap()
-///                                 .with_timezone(&Utc)),
+///                                 when_created: Some("2023-04-15T16:07:14Z".parse::<Timestamp>().unwrap()),
 ///                                 keep_history: true,
 ///                                 entries: Some(vec![Entry {
 ///                                     entry_id: "1".into(),
@@ -194,11 +180,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                         by: "Paul Sanders".into(),
 ///                                         by_unique_id: Some("1681162687395".into()),
 ///                                         role: "Project Manager".into(),
-///                                         when: Some(DateTime::parse_from_rfc3339(
-///                                             "2023-04-15T16:08:19Z",
-///                                         )
-///                                         .unwrap()
-///                                         .with_timezone(&Utc)),
+///                                         when: Some("2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap()),
 ///                                         value: "Some Company".into(),
 ///                                     }),
 ///                                     reason: None,
@@ -211,11 +193,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 field_type: "hidden".into(),
 ///                                 data_type: Some("string".into()),
 ///                                 error_code: "valid".into(),
-///                                 when_created: Some(DateTime::parse_from_rfc3339(
-///                                     "2023-04-15T16:07:14Z",
-///                                 )
-///                                 .unwrap()
-///                                 .with_timezone(&Utc)),
+///                                 when_created: Some("2023-04-15T16:07:14Z".parse::<Timestamp>().unwrap()),
 ///                                 keep_history: true,
 ///                                 entries: Some(vec![
 ///                                     Entry {
@@ -227,22 +205,14 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                             by: "set from calculation".into(),
 ///                                             by_unique_id: None,
 ///                                             role: "System".into(),
-///                                             when: Some(DateTime::parse_from_rfc3339(
-///                                                 "2023-04-15T16:08:19Z",
-///                                             )
-///                                             .unwrap()
-///                                             .with_timezone(&Utc)),
+///                                             when: Some("2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap()),
 ///                                             value: "ABC-Some Site".into(),
 ///                                         }),
 ///                                         reason: Some(Reason {
 ///                                             by: "set from calculation".into(),
 ///                                             by_unique_id: None,
 ///                                             role: "System".into(),
-///                                             when: Some(DateTime::parse_from_rfc3339(
-///                                                 "2023-04-15T16:08:19Z",
-///                                             )
-///                                             .unwrap()
-///                                             .with_timezone(&Utc)),
+///                                             when: Some("2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap()),
 ///                                             value: "calculated value".into(),
 ///                                         }),
 ///                                     },
@@ -255,22 +225,14 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                             by: "set from calculation".into(),
 ///                                             by_unique_id: None,
 ///                                             role: "System".into(),
-///                                             when: Some(DateTime::parse_from_rfc3339(
-///                                                 "2023-04-15T16:07:24Z",
-///                                             )
-///                                             .unwrap()
-///                                             .with_timezone(&Utc)),
+///                                             when: Some("2023-04-15T16:07:24Z".parse::<Timestamp>().unwrap()),
 ///                                             value: "Some Site".into(),
 ///                                         }),
 ///                                         reason: Some(Reason {
 ///                                             by: "set from calculation".into(),
 ///                                             by_unique_id: None,
 ///                                             role: "System".into(),
-///                                             when: Some(DateTime::parse_from_rfc3339(
-///                                                 "2023-04-15T16:07:24Z",
-///                                             )
-///                                             .unwrap()
-///                                             .with_timezone(&Utc)),
+///                                             when: Some("2023-04-15T16:07:24Z".parse::<Timestamp>().unwrap()),
 ///                                             value: "calculated value".into(),
 ///                                         }),
 ///                                     },
@@ -293,11 +255,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 field_type: "popUpCalendar".into(),
 ///                                 data_type: Some("date".into()),
 ///                                 error_code: "valid".into(),
-///                                 when_created: Some(DateTime::parse_from_rfc3339(
-///                                     "2023-04-15T16:07:14Z",
-///                                 )
-///                                 .unwrap()
-///                                 .with_timezone(&Utc)),
+///                                 when_created: Some("2023-04-15T16:07:14Z".parse::<Timestamp>().unwrap()),
 ///                                 keep_history: true,
 ///                                 entries: None,
 ///                                 comments: None,
@@ -308,11 +266,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 field_type: "radio".into(),
 ///                                 data_type: Some("string".into()),
 ///                                 error_code: "valid".into(),
-///                                 when_created: Some(DateTime::parse_from_rfc3339(
-///                                     "2023-04-15T16:07:14Z",
-///                                 )
-///                                 .unwrap()
-///                                 .with_timezone(&Utc)),
+///                                 when_created: Some("2023-04-15T16:07:14Z".parse::<Timestamp>().unwrap()),
 ///                                 keep_history: true,
 ///                                 entries: Some(vec![Entry {
 ///                                     entry_id: "1".into(),
@@ -323,11 +277,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                         by: "Paul Sanders".into(),
 ///                                         by_unique_id: Some("1681162687395".into()),
 ///                                         role: "Project Manager".into(),
-///                                         when: Some(DateTime::parse_from_rfc3339(
-///                                             "2023-04-15T16:08:19Z",
-///                                         )
-///                                         .unwrap()
-///                                         .with_timezone(&Utc)),
+///                                         when: Some("2023-04-15T16:08:19Z".parse::<Timestamp>().unwrap()),
 ///                                         value: "Yes".into(),
 ///                                     }),
 ///                                     reason: None,
@@ -340,11 +290,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 field_type: "popUpCalendar".into(),
 ///                                 data_type: Some("date".into()),
 ///                                 error_code: "valid".into(),
-///                                 when_created: Some(DateTime::parse_from_rfc3339(
-///                                     "2023-04-15T16:07:14Z",
-///                                 )
-///                                 .unwrap()
-///                                 .with_timezone(&Utc)),
+///                                 when_created: Some("2023-04-15T16:07:14Z".parse::<Timestamp>().unwrap()),
 ///                                 keep_history: true,
 ///                                 entries: None,
 ///                                 comments: None,
@@ -363,17 +309,13 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///             unique_id: "1691420994591".into(),
 ///             number_of_patients: 0,
 ///             count_of_randomized_patients: 0,
-///             when_created: Some(DateTime::parse_from_rfc3339("2023-08-07T15:14:23Z")
-///                 .unwrap()
-///                 .with_timezone(&Utc)),
+///             when_created: Some("2023-08-07T15:14:23Z".parse::<Timestamp>().unwrap()),
 ///             creator: "Paul Sanders".into(),
 ///             number_of_forms: 1,
 ///             forms: Some(vec![Form {
 ///                 name: "demographic.form.name.site.demographics".into(),
 ///                 last_modified: Some(
-///                     DateTime::parse_from_rfc3339("2023-08-07T15:14:23Z")
-///                         .unwrap()
-///                         .with_timezone(&Utc),
+///                     "2023-08-07T15:14:23Z".parse::<Timestamp>().unwrap(),
 ///                 ),
 ///                 who_last_modified_name: Some("Paul Sanders".into()),
 ///                 who_last_modified_role: Some("Project Manager".into()),
@@ -393,9 +335,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                     signer: "Paul Sanders - Project Manager".into(),
 ///                     signer_unique_id: "1681162687395".into(),
 ///                     date_signed: Some(
-///                         DateTime::parse_from_rfc3339("2023-08-07T15:14:23Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc),
+///                         "2023-08-07T15:14:23Z".parse::<Timestamp>().unwrap(),
 ///                     ),
 ///                 }].into()),
 ///                 categories: Some(vec![Category {
@@ -407,9 +347,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                         field_type: "text".into(),
 ///                         data_type: Some("string".into()),
 ///                         error_code: "valid".into(),
-///                         when_created: Some(DateTime::parse_from_rfc3339("2023-08-07T15:09:54Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc)),
+///                         when_created: Some("2023-08-07T15:09:54Z".parse::<Timestamp>().unwrap()),
 ///                         keep_history: true,
 ///                         entries: Some(vec![Entry {
 ///                             entry_id: "1".into(),
@@ -420,9 +358,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 by: "Paul Sanders".into(),
 ///                                 by_unique_id: Some("1681162687395".into()),
 ///                                 role: "Project Manager".into(),
-///                                 when: Some(DateTime::parse_from_rfc3339("2023-08-07T15:14:21Z")
-///                                     .unwrap()
-///                                     .with_timezone(&Utc)),
+///                                 when: Some("2023-08-07T15:14:21Z".parse::<Timestamp>().unwrap()),
 ///                                 value: "1111 Moon Drive".into(),
 ///                             }),
 ///                             reason: None,
@@ -433,9 +369,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///                                 by: "Paul Sanders".into(),
 ///                                 by_unique_id: Some("1681162687395".into()),
 ///                                 role: "Project Manager".into(),
-///                                 when: Some(DateTime::parse_from_rfc3339("2023-08-07T15:14:21Z")
-///                                     .unwrap()
-///                                     .with_timezone(&Utc)),
+///                                 when: Some("2023-08-07T15:14:21Z".parse::<Timestamp>().unwrap()),
 ///                                 value: "Some comment".into(),
 ///                             }),
 ///                             reviewed_by: None,
@@ -452,9 +386,7 @@ pub fn parse_site_native_file(xml_path: &Path) -> Result<SiteNative, Error> {
 ///         },
 ///     ],
 ///     export: Some(Export {
-///         date: Some(DateTime::parse_from_rfc3339("2024-06-01T23:17:00Z")
-///             .unwrap()
-///             .with_timezone(&Utc)),
+///         date: Some("2024-06-01T23:17:00Z".parse::<Timestamp>().unwrap()),
 ///         created_by: Some("Paul Sanders".into()),
 ///         role: Some("Project Manager".into()),
 ///         number_subjects_processed: Some(2),
@@ -516,7 +448,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 /// # Example
 ///
 /// ```
-/// use chrono::{DateTime, Utc};
+/// use jiff::Timestamp;
 /// use prelude_xml_parser::parse_subject_native_string;
 /// use prelude_xml_parser::native::common::LockState;
 /// use prelude_xml_parser::native::subject_native::*;
@@ -554,9 +486,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///         Patient {
 ///             patient_id: "ABC-001".into(),
 ///             unique_id: "1681574905819".into(),
-///             when_created: Some(DateTime::parse_from_rfc3339("2023-04-15T16:09:02Z")
-///                 .unwrap()
-///                 .with_timezone(&Utc)),
+///             when_created: Some("2023-04-15T16:09:02Z".parse::<Timestamp>().unwrap()),
 ///             creator: "Paul Sanders".into(),
 ///             site_name: "Some Site".into(),
 ///             site_unique_id: "1681574834910".into(),
@@ -564,9 +494,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///             number_of_forms: 6,
 ///             forms: Some(vec![Form {
 ///                 name: "day.0.form.name.demographics".into(),
-///                 last_modified: Some(DateTime::parse_from_rfc3339("2023-04-15T16:09:15Z")
-///                     .unwrap()
-///                     .with_timezone(&Utc)),
+///                 last_modified: Some("2023-04-15T16:09:15Z".parse::<Timestamp>().unwrap()),
 ///                 who_last_modified_name: Some("Paul Sanders".into()),
 ///                 who_last_modified_role: Some("Project Manager".into()),
 ///                 when_created: 1681574905839,
@@ -585,9 +513,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///                     signer: "Paul Sanders - Project Manager".into(),
 ///                     signer_unique_id: "1681162687395".into(),
 ///                     date_signed: Some(
-///                         DateTime::parse_from_rfc3339("2023-04-15T16:09:02Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc),
+///                         "2023-04-15T16:09:02Z".parse::<Timestamp>().unwrap(),
 ///                     ),
 ///                 }].into()),
 ///                 categories: Some(vec![Category {
@@ -599,9 +525,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///                         field_type: "combo-box".into(),
 ///                         data_type: Some("string".into()),
 ///                         error_code: "valid".into(),
-///                         when_created: Some(DateTime::parse_from_rfc3339("2023-04-15T16:08:26Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc)),
+///                         when_created: Some("2023-04-15T16:08:26Z".parse::<Timestamp>().unwrap()),
 ///                         keep_history: true,
 ///                         entries: Some(vec![Entry {
 ///                             entry_id: "1".into(),
@@ -612,9 +536,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///                                 by: "Paul Sanders".into(),
 ///                                 by_unique_id: Some("1681162687395".into()),
 ///                                 role: "Project Manager".into(),
-///                                 when: Some(DateTime::parse_from_rfc3339("2023-04-15T16:09:02Z")
-///                                     .unwrap()
-///                                     .with_timezone(&Utc)),
+///                                 when: Some("2023-04-15T16:09:02Z".parse::<Timestamp>().unwrap()),
 ///                                 value: "Labrador".into(),
 ///                             }),
 ///                             reason: None,
@@ -632,9 +554,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///         Patient {
 ///             patient_id: "DEF-002".into(),
 ///             unique_id: "1681574905820".into(),
-///             when_created: Some(DateTime::parse_from_rfc3339("2023-04-16T16:10:02Z")
-///                 .unwrap()
-///                 .with_timezone(&Utc)),
+///             when_created: Some("2023-04-16T16:10:02Z".parse::<Timestamp>().unwrap()),
 ///             creator: "Wade Watts".into(),
 ///             site_name: "Another Site".into(),
 ///             site_unique_id: "1681574834911".into(),
@@ -642,9 +562,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///             number_of_forms: 8,
 ///             forms: Some(vec![Form {
 ///                 name: "day.0.form.name.demographics".into(),
-///                 last_modified: Some(DateTime::parse_from_rfc3339("2023-04-16T16:10:15Z")
-///                     .unwrap()
-///                     .with_timezone(&Utc)),
+///                 last_modified: Some("2023-04-16T16:10:15Z".parse::<Timestamp>().unwrap()),
 ///                 who_last_modified_name: Some("Barney Rubble".into()),
 ///                 who_last_modified_role: Some("Technician".into()),
 ///                 when_created: 1681574905838,
@@ -663,9 +581,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///                     signer: "Paul Sanders - Project Manager".into(),
 ///                     signer_unique_id: "1681162687395".into(),
 ///                     date_signed: Some(
-///                         DateTime::parse_from_rfc3339("2023-04-16T16:10:02Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc),
+///                         "2023-04-16T16:10:02Z".parse::<Timestamp>().unwrap(),
 ///                     ),
 ///                 }].into()),
 ///                 categories: Some(vec![Category {
@@ -677,9 +593,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///                         field_type: "combo-box".into(),
 ///                         data_type: Some("string".into()),
 ///                         error_code: "valid".into(),
-///                         when_created: Some(DateTime::parse_from_rfc3339("2023-04-15T16:08:26Z")
-///                             .unwrap()
-///                             .with_timezone(&Utc)),
+///                         when_created: Some("2023-04-15T16:08:26Z".parse::<Timestamp>().unwrap()),
 ///                         keep_history: true,
 ///                         entries: Some(vec![Entry {
 ///                             entry_id: "1".into(),
@@ -690,9 +604,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///                                 by: "Paul Sanders".into(),
 ///                                 by_unique_id: Some("1681162687395".into()),
 ///                                 role: "Project Manager".into(),
-///                                 when: Some(DateTime::parse_from_rfc3339("2023-04-15T16:09:02Z")
-///                                     .unwrap()
-///                                     .with_timezone(&Utc)),
+///                                 when: Some("2023-04-15T16:09:02Z".parse::<Timestamp>().unwrap()),
 ///                                 value: "Labrador".into(),
 ///                             }),
 ///                             reason: None,
@@ -709,9 +621,7 @@ pub fn parse_subject_native_file(xml_path: &Path) -> Result<SubjectNative, Error
 ///         },
 ///     ],
 ///     export: Some(Export {
-///         date: Some(DateTime::parse_from_rfc3339("2024-05-30T15:35:00Z")
-///             .unwrap()
-///             .with_timezone(&Utc)),
+///         date: Some("2024-05-30T15:35:00Z".parse::<Timestamp>().unwrap()),
 ///         created_by: Some("Paul Sanders".into()),
 ///         role: Some("Project Manager".into()),
 ///         number_subjects_processed: Some(4),
@@ -1159,7 +1069,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 /// # Example
 ///
 /// ```
-/// use chrono::{DateTime, Utc};
+/// use jiff::Timestamp;
 /// use prelude_xml_parser::parse_user_native_string;
 /// use prelude_xml_parser::native::user_native::*;
 ///
@@ -1198,9 +1108,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///         forms: Some(vec![Form {
 ///             name: "form.name.demographics".into(),
 ///             last_modified: Some(
-///                 DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                     .unwrap()
-///                     .with_timezone(&Utc),
+///                 "2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap(),
 ///             ),
 ///             who_last_modified_name: Some("Paul Sanders".into()),
 ///             who_last_modified_role: Some("Project Manager".into()),
@@ -1220,9 +1128,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///                 signer: "Paul Sanders - Project Manager".into(),
 ///                 signer_unique_id: "1681162687395".into(),
 ///                 date_signed: Some(
-///                     DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                         .unwrap()
-///                         .with_timezone(&Utc),
+///                     "2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap(),
 ///                 ),
 ///             }].into()),
 ///             categories: Some(vec![
@@ -1236,9 +1142,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///                                     field_type: "text".into(),
 ///                                     data_type: Some("string".into()),
 ///                                     error_code: "undefined".into(),
-///                                     when_created: Some(DateTime::parse_from_rfc3339("2024-01-12T20:14:09Z")
-///                                         .unwrap()
-///                                         .with_timezone(&Utc)),
+///                                     when_created: Some("2024-01-12T20:14:09Z".parse::<Timestamp>().unwrap()),
 ///                                     keep_history: true,
 ///                                     entries: None,
 ///                                     comments: None,
@@ -1249,9 +1153,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///                                     field_type: "text".into(),
 ///                                     data_type: Some("string".into()),
 ///                                     error_code: "undefined".into(),
-///                                     when_created: Some(DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                                         .unwrap()
-///                                         .with_timezone(&Utc)),
+///                                     when_created: Some("2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap()),
 ///                                     keep_history: true,
 ///                                     entries: Some(vec![Entry {
 ///                                         entry_id: "1".into(),
@@ -1262,9 +1164,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///                                             by: "Paul Sanders".into(),
 ///                                             by_unique_id: Some("1681162687395".into()),
 ///                                             role: "Project Manager".into(),
-///                                             when: Some(DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                                                 .unwrap()
-///                                                 .with_timezone(&Utc)),
+///                                             when: Some("2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap()),
 ///                                             value: "jazz@artemis.com".into(),
 ///                                         }),
 ///                                         reason: None,
@@ -1287,9 +1187,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///                                     field_type: "text".into(),
 ///                                     data_type: None,
 ///                                     error_code: "undefined".into(),
-///                                     when_created: Some(DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                                         .unwrap()
-///                                         .with_timezone(&Utc)),
+///                                     when_created: Some("2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap()),
 ///                                     keep_history: true,
 ///                                     entries: Some(vec![
 ///                                         Entry {
@@ -1301,18 +1199,14 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///                                                 by: "set from calculation".into(),
 ///                                                 by_unique_id: None,
 ///                                                 role: "System".into(),
-///                                                 when: Some(DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                                                     .unwrap()
-///                                                     .with_timezone(&Utc)),
+///                                                 when: Some("2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap()),
 ///                                                 value: "On 07-Aug-2023 10:15 -0500, Paul Sanders assigned user from another study".into(),
 ///                                             }),
 ///                                             reason: Some(Reason {
 ///                                                 by: "set from calculation".into(),
 ///                                                 by_unique_id: None,
 ///                                                 role: "System".into(),
-///                                                 when: Some(DateTime::parse_from_rfc3339("2023-08-07T15:15:41Z")
-///                                                     .unwrap()
-///                                                     .with_timezone(&Utc)),
+///                                                 when: Some("2023-08-07T15:15:41Z".parse::<Timestamp>().unwrap()),
 ///                                                 value: "calculated value".into(),
 ///                                             }),
 ///                                         },
@@ -1329,9 +1223,7 @@ pub fn parse_user_native_file(xml_path: &Path) -> Result<UserNative, Error> {
 ///         }].into()),
 ///     }],
 ///     export: Some(Export {
-///         date: Some(DateTime::parse_from_rfc3339("2024-06-02T11:59:00Z")
-///             .unwrap()
-///             .with_timezone(&Utc)),
+///         date: Some("2024-06-02T11:59:00Z".parse::<Timestamp>().unwrap()),
 ///         created_by: Some("Paul Sanders".into()),
 ///         role: Some("Project Manager".into()),
 ///         number_subjects_processed: Some(3),

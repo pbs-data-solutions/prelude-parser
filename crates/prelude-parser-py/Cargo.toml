@@ -14,7 +14,7 @@ name = "_prelude_parser"
 crate-type = ["cdylib"]
 
 [dependencies]
-chrono.workspace = true
+jiff.workspace = true
 prelude-xml-parser = { path = "../prelude-xml-parser", features = ["python"] }
 pyo3 = { workspace = true, features = ["extension-module"] }
 quick-xml.workspace = true

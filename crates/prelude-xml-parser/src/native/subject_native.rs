@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 #[cfg(feature = "python")]
 use pyo3::{
@@ -88,7 +88,7 @@ pub struct Patient {
     #[serde(rename = "whenCreated")]
     #[serde(alias = "@whenCreated")]
     #[serde(alias = "whenCreated")]
-    pub when_created: Option<DateTime<Utc>>,
+    pub when_created: Option<Timestamp>,
     #[serde(rename = "passwordChangeDate")]
     #[serde(alias = "@passwordChangeDate")]
     #[serde(alias = "passwordChangeDate")]
@@ -96,7 +96,7 @@ pub struct Patient {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub password_change_date: Option<DateTime<Utc>>,
+    pub password_change_date: Option<Timestamp>,
 
     #[serde(rename = "creator")]
     #[serde(alias = "@creator")]

@@ -1,9 +1,6 @@
 use std::{borrow::Cow, collections::HashSet, sync::Arc};
 
-#[cfg(feature = "python")]
-use chrono::{Datelike, Timelike};
-
-use chrono::{DateTime, FixedOffset, NaiveDate, TimeZone, Utc};
+use jiff::{civil, tz::Offset, Timestamp};
 
 #[cfg(feature = "python")]
 use pyo3::{
@@ -163,7 +160,7 @@ pub(crate) fn visit_attributes<'a>(
 
 /// Parse an attribute that carries a datetime, treating an empty string as absent but reporting an
 /// unparsable value as an error.
-pub(crate) fn checked_datetime(s: &str) -> Result<Option<DateTime<Utc>>, crate::errors::Error> {
+pub(crate) fn checked_datetime(s: &str) -> Result<Option<Timestamp>, crate::errors::Error> {
     if s.is_empty() {
         Ok(None)
     } else {
@@ -205,8 +202,8 @@ fn two_digits(tens: u8, ones: u8) -> Option<u32> {
 /// Fast path for the only datetime shape Prelude emits: `YYYY-MM-DD HH:MM:SS ±HHMM`.
 ///
 /// Returns `None` when the input does not match that exact shape so the caller can fall back to
-/// the general chrono parsers.
-fn parse_prelude_datetime(s: &str) -> Option<DateTime<Utc>> {
+/// the general jiff parsers.
+fn parse_prelude_datetime(s: &str) -> Option<Timestamp> {
     let Ok(b) = <&[u8; 25]>::try_from(s.as_bytes()) else {
         return None;
     };
@@ -231,29 +228,37 @@ fn parse_prelude_datetime(s: &str) -> Option<DateTime<Utc>> {
     let offset_minutes = two_digits(b[23], b[24])?;
 
     let offset_seconds = offset_sign * (offset_hours * 3600 + offset_minutes * 60) as i32;
-    let offset = FixedOffset::east_opt(offset_seconds)?;
+    let offset = Offset::from_seconds(offset_seconds).ok()?;
 
-    let naive =
-        NaiveDate::from_ymd_opt(year as i32, month, day)?.and_hms_opt(hour, minute, second)?;
+    let datetime = civil::DateTime::new(
+        year as i16,
+        month as i8,
+        day as i8,
+        hour as i8,
+        minute as i8,
+        second as i8,
+        0,
+    )
+    .ok()?;
 
-    Some(offset.from_local_datetime(&naive).single()?.to_utc())
+    offset.to_timestamp(datetime).ok()
 }
 
 /// Parse a Prelude datetime attribute, trying the common fixed-shape fast path before falling back
-/// to the general chrono format parsers.
-pub(crate) fn parse_datetime(s: &str) -> Result<DateTime<Utc>, crate::errors::Error> {
+/// to the general jiff format parsers.
+pub(crate) fn parse_datetime(s: &str) -> Result<Timestamp, crate::errors::Error> {
     if let Some(dt) = parse_prelude_datetime(s) {
         Ok(dt)
-    } else if let Ok(dt) = DateTime::parse_from_str(s, "%Y-%m-%d %H:%M:%S %z") {
-        Ok(dt.with_timezone(&Utc))
-    } else if let Ok(dt) = DateTime::parse_from_str(s, "%Y-%m-%dT%H:%M:%S%z") {
-        Ok(dt.with_timezone(&Utc))
-    } else if let Ok(dt) = DateTime::parse_from_rfc3339(s) {
-        Ok(dt.with_timezone(&Utc))
-    } else if let Ok(dt) = DateTime::parse_from_str(s, "%d-%b-%Y %H:%M:%S %z") {
-        Ok(dt.with_timezone(&Utc))
-    } else if let Ok(dt) = DateTime::parse_from_str(s, "%d-%b-%Y %H:%M %z") {
-        Ok(dt.with_timezone(&Utc))
+    } else if let Ok(dt) = Timestamp::strptime("%Y-%m-%d %H:%M:%S %z", s) {
+        Ok(dt)
+    } else if let Ok(dt) = Timestamp::strptime("%Y-%m-%dT%H:%M:%S%z", s) {
+        Ok(dt)
+    } else if let Ok(dt) = s.parse::<Timestamp>() {
+        Ok(dt)
+    } else if let Ok(dt) = Timestamp::strptime("%d-%b-%Y %H:%M:%S %z", s) {
+        Ok(dt)
+    } else if let Ok(dt) = Timestamp::strptime("%d-%b-%Y %H:%M %z", s) {
+        Ok(dt)
     } else {
         Err(crate::errors::Error::ParsingError(format!(
             "Invalid datetime format: {}",
@@ -264,7 +269,7 @@ pub(crate) fn parse_datetime(s: &str) -> Result<DateTime<Utc>, crate::errors::Er
 
 pub fn deserialize_empty_string_as_none_datetime<'de, D>(
     deserializer: D,
-) -> Result<Option<DateTime<Utc>>, D::Error>
+) -> Result<Option<Timestamp>, D::Error>
 where
     D: Deserializer<'de>,
 {
@@ -274,15 +279,13 @@ where
             if v.is_empty() {
                 Ok(None)
             } else {
-                // Parse the datetime with a fixed offset, then convert it to UTC
-
-                let dt_with_offset = if v.ends_with('Z') {
-                    DateTime::parse_from_rfc3339(&v).map_err(serde::de::Error::custom)?
+                let dt = if v.ends_with('Z') {
+                    v.parse::<Timestamp>().map_err(serde::de::Error::custom)?
                 } else {
-                    DateTime::parse_from_str(&v, "%Y-%m-%d %H:%M:%S %z")
+                    Timestamp::strptime("%Y-%m-%d %H:%M:%S %z", &v)
                         .map_err(serde::de::Error::custom)?
                 };
-                Ok(Some(dt_with_offset.with_timezone(&Utc)))
+                Ok(Some(dt))
             }
         }
         None => Ok(None),
@@ -318,17 +321,19 @@ where
 #[cfg(feature = "python")]
 pub fn to_py_datetime<'py>(
     py: Python<'py>,
-    date_time: &DateTime<Utc>,
+    date_time: &Timestamp,
 ) -> PyResult<Bound<'py, PyDateTime>> {
+    let utc = Offset::UTC.to_datetime(*date_time);
+
     PyDateTime::new(
         py,
-        date_time.year(),
-        date_time.month() as u8,
-        date_time.day() as u8,
-        date_time.hour() as u8,
-        date_time.minute() as u8,
-        date_time.second() as u8,
-        date_time.timestamp_subsec_micros(),
+        i32::from(utc.year()),
+        utc.month() as u8,
+        utc.day() as u8,
+        utc.hour() as u8,
+        utc.minute() as u8,
+        utc.second() as u8,
+        (utc.subsec_nanosecond() / 1000) as u32,
         Some(&PyTzInfo::utc(py)?.to_owned()),
     )
 }
@@ -336,7 +341,7 @@ pub fn to_py_datetime<'py>(
 #[cfg(feature = "python")]
 pub fn to_py_datetime_option<'py>(
     py: Python<'py>,
-    date_time: &Option<DateTime<Utc>>,
+    date_time: &Option<Timestamp>,
 ) -> PyResult<Option<Bound<'py, PyDateTime>>> {
     date_time
         .as_ref()
@@ -410,6 +415,31 @@ mod tests {
         push_general_ref(&mut text, &BytesRef::new("unknown")).expect("reference should resolve");
 
         assert_eq!(text, "&unknown;");
+    }
+
+    #[test]
+    fn parses_datetime_formats() {
+        let expected: Timestamp = "2023-04-15T16:08:00Z".parse().unwrap();
+
+        for input in [
+            "2023-04-15 16:08:00 +0000",
+            "2023-04-15 18:08:00 +0200",
+            "2023-04-15 12:08:00 -0400",
+            "2023-04-15T16:08:00+0000",
+            "2023-04-15T16:08:00Z",
+            "2023-04-15T18:08:00+02:00",
+            "15-Apr-2023 16:08:00 +0000",
+            "15-APR-2023 16:08:00 +0000",
+            "15-Apr-2023 16:08 +0000",
+        ] {
+            assert_eq!(parse_datetime(input).unwrap(), expected, "{input}");
+        }
+    }
+
+    #[test]
+    fn rejects_invalid_datetime() {
+        assert!(parse_datetime("2023-02-30 16:08:00 +0000").is_err());
+        assert!(parse_datetime("not a date").is_err());
     }
 
     #[test]

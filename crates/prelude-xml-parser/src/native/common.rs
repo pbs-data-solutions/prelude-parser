@@ -10,7 +10,7 @@ pub struct Export {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub date: Option<DateTime<Utc>>,
+    pub date: Option<Timestamp>,
 
     #[serde(rename = "createdBy")]
     #[serde(alias = "@createdBy")]
@@ -40,7 +40,7 @@ pub struct Export {
 
 use std::sync::Arc;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 #[cfg(feature = "python")]
@@ -80,7 +80,7 @@ pub struct Value {
     #[serde(rename = "when")]
     #[serde(alias = "@when")]
     #[serde(alias = "when")]
-    pub when: Option<DateTime<Utc>>,
+    pub when: Option<Timestamp>,
 
     #[serde(rename = "value")]
     #[serde(alias = "$text")]
@@ -151,7 +151,7 @@ pub struct Reason {
     #[serde(rename = "when")]
     #[serde(alias = "@when")]
     #[serde(alias = "when")]
-    pub when: Option<DateTime<Utc>>,
+    pub when: Option<Timestamp>,
 
     #[serde(rename = "value")]
     #[serde(alias = "$text")]
@@ -228,7 +228,7 @@ pub struct Entry {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub reviewed_by_when: Option<DateTime<Utc>>,
+    pub reviewed_by_when: Option<Timestamp>,
 
     pub value: Option<Value>,
     pub reason: Option<Reason>,
@@ -318,7 +318,7 @@ pub struct Comment {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub reviewed_by_when: Option<DateTime<Utc>>,
+    pub reviewed_by_when: Option<Timestamp>,
 
     pub value: Option<Value>,
 }
@@ -583,7 +583,7 @@ pub struct Query {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub reviewed_by_when: Option<DateTime<Utc>>,
+    pub reviewed_by_when: Option<Timestamp>,
 
     pub value: Option<Value>,
     pub answer: Option<Value>,
@@ -616,7 +616,7 @@ pub struct File {
     #[serde(rename = "whenCreated")]
     #[serde(alias = "@whenCreated")]
     #[serde(alias = "whenCreated")]
-    pub when_created: Option<DateTime<Utc>>,
+    pub when_created: Option<Timestamp>,
 
     #[serde(rename = "keepHistory")]
     #[serde(alias = "@keepHistory")]
@@ -675,7 +675,7 @@ pub struct Field {
     #[serde(rename = "whenCreated")]
     #[serde(alias = "@whenCreated")]
     #[serde(alias = "whenCreated")]
-    pub when_created: Option<DateTime<Utc>>,
+    pub when_created: Option<Timestamp>,
     #[serde(rename = "keepHistory")]
     #[serde(alias = "@keepHistory")]
     #[serde(alias = "keepHistory")]
@@ -979,7 +979,7 @@ pub struct State {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub date_signed: Option<DateTime<Utc>>,
+    pub date_signed: Option<Timestamp>,
 }
 
 #[cfg(feature = "python")]
@@ -1043,7 +1043,7 @@ pub struct LockState {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub date_time_changed: Option<DateTime<Utc>>,
+    pub date_time_changed: Option<Timestamp>,
 }
 
 #[cfg(feature = "python")]
@@ -1098,7 +1098,7 @@ pub struct Form {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub last_modified: Option<DateTime<Utc>>,
+    pub last_modified: Option<Timestamp>,
 
     #[serde(rename = "whoLastModifiedName")]
     #[serde(alias = "@whoLastModifiedName")]
@@ -1142,7 +1142,7 @@ pub struct Form {
         default,
         deserialize_with = "deserialize_empty_string_as_none_datetime"
     )]
-    pub date_time_changed: Option<DateTime<Utc>>,
+    pub date_time_changed: Option<Timestamp>,
 
     #[serde(rename = "formTitle")]
     #[serde(alias = "@formTitle")]
