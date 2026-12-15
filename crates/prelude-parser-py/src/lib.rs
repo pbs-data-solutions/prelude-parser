@@ -3,7 +3,7 @@ mod utils;
 
 use std::{collections::HashMap, fs::read_to_string, path::PathBuf};
 
-use chrono::{Datelike, NaiveDate};
+use jiff::civil;
 use prelude_xml_parser::{
     check_valid_xml_file,
     native::{
@@ -70,7 +70,7 @@ fn classify(value: &str) -> ColumnType {
         return ColumnType::Float;
     }
 
-    if NaiveDate::parse_from_str(value, "%d-%b-%Y").is_ok() {
+    if civil::Date::strptime("%d-%b-%Y", value).is_ok() {
         return ColumnType::Date;
     }
 
@@ -115,7 +115,7 @@ fn to_py_value<'py>(
             Ok(v) => v.into_pyobject(py)?.into_any().unbind(),
             Err(_) => text.into_pyobject(py)?.into_any().unbind(),
         },
-        ColumnType::Date => match NaiveDate::parse_from_str(text, "%d-%b-%Y") {
+        ColumnType::Date => match civil::Date::strptime("%d-%b-%Y", text) {
             Ok(d) => date
                 .call1((d.year(), d.month(), d.day()))?
                 .into_any()
