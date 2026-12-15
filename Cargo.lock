@@ -484,7 +484,7 @@ dependencies = [
 
 [[package]]
 name = "prelude-parser-py"
-version = "0.20.1"
+version = "0.20.2"
 dependencies = [
  "jiff",
  "prelude-xml-parser",
@@ -494,7 +494,7 @@ dependencies = [
 
 [[package]]
 name = "prelude-xml-parser"
-version = "0.14.0"
+version = "0.15.0"
 dependencies = [
  "criterion",
  "insta",
